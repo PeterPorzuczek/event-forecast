@@ -30,9 +30,22 @@ the source repositories and origin story, and easier discovery by AI agents.
   extraction/publishing documentation; add docs/agent-guide.md and llms.txt.
 - [x] Include llms.txt in the sdist and check all three README Python examples
   through the existing scripts/check_wheel.py helper.
-- [ ] Validate distributions and CFF; review public API claims, versioned links,
+- [x] Validate distributions and CFF; review public API claims, versioned links,
   metadata and source-only version change; commit and run the existing CI matrix.
-- [ ] Update GitHub description/topics, tag v0.1.2, publish with publish.yml and
+- [x] Update GitHub description/topics, tag v0.1.2, publish with publish.yml and
   create the GitHub release with the exact published distribution artifacts.
-- [ ] Verify public PyPI description/metadata, distribution hashes, installation
+- [x] Verify public PyPI description/metadata, distribution hashes, installation
   and examples in a clean environment; record publication evidence.
+
+## Completion evidence
+
+Published 0.1.2 from commit `8149c0ae671555c648bebcdd086ed00eb09f5ace`.
+The [24-cell CI matrix](https://github.com/PeterPorzuczek/event-forecast/actions/runs/46742272283)
+and [publication run](https://github.com/PeterPorzuczek/event-forecast/actions/runs/46743234982)
+passed, including 91 tests and three README examples. CFF schema validation and
+read-only review passed. Public PyPI metadata and SHA256 hashes match the release;
+a fresh public-index install passed the examples, CLI, CatBoost extra and pip check.
+The [GitHub release](https://github.com/PeterPorzuczek/event-forecast/releases/tag/v0.1.2)
+contains the exact distributions and verification report. The live example and
+rendered PyPI description were checked in a browser. Existing tags and DOI records
+are preserved. This completion entry does not move the tested release tag.

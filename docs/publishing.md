@@ -4,6 +4,12 @@ Version 0.1.2 updates the README, discovery metadata, project links and integrat
 documentation. The forecasting implementation and dependencies are unchanged.
 Its [PyPI page](https://pypi.org/project/event-forecast/0.1.2/) uses the README
 from this release. The 0.1.1 Zenodo DOI below remains specific to that archive.
+It was published on 2026-12-01 through
+[this workflow run](https://github.com/PeterPorzuczek/event-forecast/actions/runs/46743234982).
+The [GitHub release](https://github.com/PeterPorzuczek/event-forecast/releases/tag/v0.1.2)
+includes the exact PyPI distributions, SHA256 sums and a public-index installation
+verification report. The core install, all three README examples, CLI, CatBoost
+extra and dependency check passed in a fresh environment.
 
 Version 0.1.1 was published to [PyPI](https://pypi.org/project/event-forecast/0.1.1/)
 on 2026-12-01 through [this workflow run](https://github.com/PeterPorzuczek/event-forecast/actions/runs/46723706826).

@@ -77,3 +77,14 @@ match PyPI. The public Zenodo ZIP matches the local archive byte-for-byte
 Both DOI links resolve with HTTP 200 to the published record. README,
 CITATION.cff and release documentation now identify this independent library DOI
 while preserving the upstream reference DOI and existing release tags/assets.
+
+2026-12-01: Published 0.1.2 to PyPI with a use-case-first README, a runnable forecast
+quick start, discovery keywords/classifiers, project links and AI-agent integration
+documentation. The live NYC Tomorrow link describes the original application;
+its implementation remains separate. GitHub description/topics were updated.
+Commit 8149c0ae671555c648bebcdd086ed00eb09f5ace passed all 24 CI configurations
+and the publication workflow's 91 tests. Public PyPI metadata matches the source,
+and fresh core/CatBoost installations passed the three README examples, CLI and
+dependency checks. Exact distributions and verification evidence are attached to
+the GitHub v0.1.2 release. Runtime changes are limited to the version string.
+The existing 0.1.1 Zenodo archive and previous tags remain unchanged.
