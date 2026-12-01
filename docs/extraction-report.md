@@ -112,7 +112,7 @@ ops source are outside this work.
 
 ## Limits and open questions
 
-- Version 0.1.1 is prepared for the separately authorized public PyPI release;
+- Version 0.1.1 was published to [PyPI](https://pypi.org/project/event-forecast/0.1.1/) on 2026-12-01;
   the publishing procedure and account setup are in [publishing.md](publishing.md).
 - Completeness must come from the data owner. Retrospective CSVs do not recreate historical knowledge snapshots.
 - Fixed-seed CatBoost metric parity is checked at absolute tolerance 1e-10; binary model bytes are not promised identical across platforms.

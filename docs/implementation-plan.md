@@ -53,3 +53,16 @@ Version 0.1.1 updates installation documentation and adds a manually dispatched
 Trusted Publishing workflow. The existing v0.1.0 tag and assets are preserved;
 the only change under `src/` is `__version__`. The GitHub `pypi` environment
 permits `v*` tags only. PyPI account binding and the first upload remain pending.
+
+2026-12-01: Public publication completed. The user enabled PyPI 2FA and explicitly
+requested publisher configuration and release completion. The GitHub publisher
+is active for PeterPorzuczek/event-forecast, publish.yml, environment pypi.
+Version 0.1.1 was uploaded from c5d2957a3d4fc14eca86a02c41cb764a7aebfaa5 by
+https://github.com/PeterPorzuczek/event-forecast/actions/runs/46723706826.
+All 24 matrix cells passed for that commit; the publication run passed 91 tests
+and both clean wheel-installation modes before upload. A separate fresh Windows
+environment installed 0.1.1 from public PyPI, ran both README examples and the CLI,
+installed the CatBoost extra, and passed pip check. PyPI distribution hashes match
+the exact CI artifacts attached to the GitHub release. The v0.1.0 tag and assets
+remain unchanged. This completion entry and publication-status edits are
+documentation only and do not move the tested v0.1.1 tag.

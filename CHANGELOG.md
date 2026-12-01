@@ -2,7 +2,7 @@
 
 ## 0.1.1 (2026-12-01)
 
-- Prepare the first PyPI release and document installation with
+- Publish the first [PyPI release](https://pypi.org/project/event-forecast/0.1.1/) and document installation with
   `pip install event-forecast` and the optional `catboost` extra.
 - Add a manually dispatched, tag-checked Trusted Publishing workflow with
   distribution tests, a separate OIDC upload job and PyPI attestations.

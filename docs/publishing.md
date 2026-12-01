@@ -1,7 +1,8 @@
 # Build and release instructions
 
-Version 0.1.1 is prepared for the first PyPI publication, separately authorized
-on 2026-12-01. The GitHub repository is public. The earlier GitHub-only v0.1.0
+Version 0.1.1 was published to [PyPI](https://pypi.org/project/event-forecast/0.1.1/)
+on 2026-12-01 through [this workflow run](https://github.com/PeterPorzuczek/event-forecast/actions/runs/46723706826).
+The GitHub repository is public. The earlier GitHub-only v0.1.0
 tag and release assets remain unchanged. Forecasting code is identical apart
 from the package version string.
 
@@ -24,10 +25,10 @@ with and without CatBoost. The wheel contains only the package and metadata;
 the sdist also carries documentation, tests, scripts and offline fixtures.
 No lockfile constrains a consuming application.
 
-## Trusted Publisher setup (once)
+## Configured Trusted Publisher
 
-In the PyPI account's [Publishing settings](https://pypi.org/manage/account/publishing/),
-add a pending GitHub publisher with these exact values:
+The PyPI project's [Publishing settings](https://pypi.org/manage/project/event-forecast/settings/publishing/)
+contain an active GitHub publisher with these exact values:
 
 | Field | Value |
 | --- | --- |
@@ -38,8 +39,9 @@ add a pending GitHub publisher with these exact values:
 | Environment | `pypi` |
 
 The repository's `pypi` environment permits deployment from `v*` tags only.
-The first successful upload creates the PyPI project; a pending publisher does
-not reserve the package name. Later releases use the same publisher.
+The first successful upload created the PyPI project and converted the pending
+publisher to an active one. Later releases use the same publisher; do not create
+another pending publisher for this project.
 See the official [PyPI setup guide](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/).
 
 ## Release
@@ -52,7 +54,8 @@ workflow without uploading:
 gh workflow run publish.yml --ref main -f publish=false
 ```
 
-After the checks pass, tag that commit with the exact package version and run:
+After the checks pass, tag that commit with the exact package version and run
+the following commands, replacing `v0.1.1` with the new release version:
 
 ```bash
 git tag v0.1.1
