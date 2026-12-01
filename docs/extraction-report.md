@@ -1,9 +1,13 @@
-# Extraction report, 0.1.2
+# Extraction report, 0.1.3
 
 The independent 0.1.1 library release is archived at
 [DOI 10.5281/zenodo.24728948](https://doi.org/10.5281/zenodo.24728948).
 Version 0.1.2 updates documentation and metadata without changing the forecasting
 implementation. Its upstream methodology retains the separate DOI cited below.
+
+Version 0.1.3 widens pandas support to major versions 2 and 3. The library is
+an independent project without institutional affiliation. Forecasting algorithms
+remain unchanged.
 
 ## Public API
 
@@ -35,7 +39,7 @@ All symbols below are imported from `event_forecast` unless qualified otherwise.
 | `HoldoutReport` | Separate scored comparisons linked to the frozen decision digest, with `.selected` access. |
 | `holdout_report` | Verify each refit's definition against Selection, then score the reserved holdout without choosing a new winner. |
 | `paired_mae_interval` | Paired circular date-block bootstrap of candidate-minus-reference MAE. |
-| `__version__` | Package version `0.1.2`. |
+| `__version__` | Package version `0.1.3`. |
 | `io.read_events` | Read a local CSV while preserving string event IDs and labels. |
 | `io.read_coverage` | Read an explicit local coverage JSON document. |
 | `io.write_json` | Exclusively create a UTF-8 JSON file, refusing overwrites. |
@@ -50,7 +54,7 @@ weight; totals are sums of individually rounded group forecasts.
 ## Dependencies
 
 Python >=3.10. Direct core runtime dependencies: `numpy>=1.24,<3` and
-`pandas>=2.2.3,<3`. Optional runtime extra: `catboost>=1.2.10,<2`, imported only on
+`pandas>=2.2.3,<4`. Optional runtime extra: `catboost>=1.2.10,<2`, imported only on
 model fitting or native loading. Development test extra: `pytest>=8,<10`.
 Build backend: `setuptools>=77` and `wheel`. Build/validation tools used by CI:
 `build`, `twine`, `pytest`; local formatting uses `ruff`. They are not core runtime

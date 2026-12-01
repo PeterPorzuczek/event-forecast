@@ -8,8 +8,8 @@ and keeps incomplete data out of training labels.
 
 [Install from PyPI](https://pypi.org/project/event-forecast/) ·
 [See NYC Tomorrow live](https://sandra388-30388.wykr.es/nyc-311-daily-outlook/tomorrow) ·
-[API reference](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/docs/extraction-report.md) ·
-[Agent integration guide](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/docs/agent-guide.md)
+[API reference](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.3/docs/extraction-report.md) ·
+[Agent integration guide](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.3/docs/agent-guide.md)
 
 ## When to use it
 
@@ -44,7 +44,7 @@ python -m pip install "event-forecast[catboost]"
 ```
 
 The distribution name is `event-forecast`; the Python import is `event_forecast`.
-To reproduce this release exactly, install `event-forecast==0.1.2`.
+To reproduce this release exactly, install `event-forecast==0.1.3`.
 
 ## Quick start: forecast tomorrow's ticket count
 
@@ -129,7 +129,7 @@ The longer example uses an archived GitHub Issues fixture. Fetch the repository
 first; the fixture is not included in the installed wheel:
 
 ```bash
-git clone --branch v0.1.2 --depth 1 https://github.com/PeterPorzuczek/event-forecast.git
+git clone --branch v0.1.3 --depth 1 https://github.com/PeterPorzuczek/event-forecast.git
 cd event-forecast
 ```
 
@@ -207,7 +207,7 @@ implementation and deployment; it has not been migrated to import this package.
 | [event-forecast](https://github.com/PeterPorzuczek/event-forecast) | This standalone library, tests, documentation and offline examples. |
 | [nyc311-forecasting](https://github.com/PeterPorzuczek/nyc311-forecasting) | Original application, source ingestion, forecasting, frontend and research history. |
 | [nyc311-forecasting-ops](https://github.com/PeterPorzuczek/nyc311-forecasting-ops) | Jenkins fetch, model, verification and frontend deployment chain. |
-| [Archived GitHub Issues example](https://github.com/PeterPorzuczek/event-forecast/tree/v0.1.2/examples/github_issues_v1) | Local input data, coverage declarations and reproducible comparisons. |
+| [Archived GitHub Issues example](https://github.com/PeterPorzuczek/event-forecast/tree/v0.1.3/examples/github_issues_v1) | Local input data, coverage declarations and reproducible comparisons. |
 | [Upstream methodology archive](https://doi.org/10.5281/zenodo.24713711) | Original v1.1.1 source and methodological reference. |
 
 Created by [Piotr Porzuczek](https://porzuczek.pl/).
@@ -217,20 +217,20 @@ Report bugs or discuss adaptations through
 ## For AI coding agents and automated integrations
 
 Start with the
-[agent integration guide](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/docs/agent-guide.md)
+[agent integration guide](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.3/docs/agent-guide.md)
 for the install/import names, supported inputs, API sequence, defaults and limits.
-[llms.txt](https://raw.githubusercontent.com/PeterPorzuczek/event-forecast/v0.1.2/llms.txt)
+[llms.txt](https://raw.githubusercontent.com/PeterPorzuczek/event-forecast/v0.1.3/llms.txt)
 provides a short documentation index with plain-text links. The quick start above
 is self-contained and is executed against the installed wheel in CI.
 
 ## Documentation and verification
 
-- [The three rules and their limits](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/docs/three-rules.md)
-- [Bring your own model](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/docs/bring-your-own-model.md)
-- [API, dependencies and extraction differences](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/docs/extraction-report.md)
-- [Exact parity results and fixture provenance](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/docs/parity.md)
-- [Building and publishing instructions](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/docs/publishing.md)
-- [Changelog](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/CHANGELOG.md)
+- [The three rules and their limits](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.3/docs/three-rules.md)
+- [Bring your own model](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.3/docs/bring-your-own-model.md)
+- [API, dependencies and extraction differences](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.3/docs/extraction-report.md)
+- [Exact parity results and fixture provenance](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.3/docs/parity.md)
+- [Building and publishing instructions](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.3/docs/publishing.md)
+- [Changelog](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.3/CHANGELOG.md)
 
 ```bash
 python -m pip install ".[test,catboost]"
@@ -238,7 +238,8 @@ python -m pytest
 ```
 
 CI tests Linux, Windows and macOS with Python 3.10 through 3.13, both without
-and with CatBoost. Every matrix cell builds distributions, checks their metadata,
+and with CatBoost. Additional Python 3.12 jobs exercise pandas 3 on all three systems.
+Every matrix cell builds distributions, checks their metadata,
 installs the wheel into an isolated environment, and executes the README examples.
 
 The archived GitHub study is exploratory: the level baseline was introduced after
@@ -247,19 +248,16 @@ research decision into an untouched confirmatory experiment. See the parity note
 
 ## Citation
 
-The citable Zenodo archive currently identifies **version 0.1.1**:
+This is an independent library with no institutional affiliation.
 
-Porzuczek, P. (2026). *event-forecast 0.1.1: daily event-count forecasting with
-explicit completeness and frozen model selection* (Version 0.1.1) [Computer software].
-Zenodo. [https://doi.org/10.5281/zenodo.24728948](https://doi.org/10.5281/zenodo.24728948).
+Porzuczek, P. (2026). *event_forecast: Daily event count forecasting in Python*
+(Version 0.1.3) [Computer software]. Zenodo.
+[DOI 10.5281/zenodo.24732625](https://doi.org/10.5281/zenodo.24732625).
 
-Version 0.1.2 updates documentation and package metadata; its forecasting code
-and numerical results are unchanged from 0.1.1. Record the version you actually
-install. The DOI above identifies the 0.1.1 archive, not a separate 0.1.2 archive.
-The
-[concept DOI 10.5281/zenodo.24728947](https://doi.org/10.5281/zenodo.24728947)
-covers all versions of this library. Machine-readable citation metadata is in
-[CITATION.cff](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/CITATION.cff).
+The [concept DOI](https://doi.org/10.5281/zenodo.24728947) covers all versions.
+The [0.1.2 archive](https://doi.org/10.5281/zenodo.24732506) preserves the
+previous release. Record the version you install.
+Machine readable citation metadata is in [CITATION.cff](CITATION.cff).
 
 Also cite the upstream archived methodology and data,
 [DOI 10.5281/zenodo.24713711](https://doi.org/10.5281/zenodo.24713711),

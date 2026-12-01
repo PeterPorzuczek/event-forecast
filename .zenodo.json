@@ -1,0 +1,11 @@
+{
+  "title": "event_forecast: Daily event count forecasting in Python",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Porzuczek, Piotr"
+    }
+  ],
+  "license": "MIT",
+  "description": "Independent Python library for daily event counts with explicit completeness, causal information delays and frozen model selection. Source acquisition and completeness decisions remain application responsibilities."
+}

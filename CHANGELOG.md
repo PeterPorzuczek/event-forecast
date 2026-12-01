@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3 (2026-12-01)
+
+- Allow pandas 3 while retaining pandas 2 support and Python 3.10 compatibility.
+- Add explicit pandas 3 CI jobs on Linux, Windows and macOS with and without CatBoost.
+- Remove institutional affiliation from the independent library citation metadata.
+- Normalize personal Git contact metadata without changing historical source trees.
+- Keep forecasting algorithms and archived evaluation settings unchanged.
+
 ## 0.1.2 (2026-12-01)
 
 - Explain daily ticket, issue and service-request forecasting with a self-contained

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "event-forecast"
-version = "0.1.2"
+version = "0.1.3"
 description = "Daily event-count forecasting for tickets, issues and service requests, with explicit data completeness and optional CatBoost"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -17,7 +17,7 @@ keywords = [
   "github-issues", "data-completeness", "backtesting", "model-selection",
   "seasonal-baseline", "catboost", "pandas", "nyc311",
 ]
-dependencies = ["numpy>=1.24,<3", "pandas>=2.2.3,<3"]
+dependencies = ["numpy>=1.24,<3", "pandas>=2.2.3,<4"]
 classifiers = [
   "Intended Audience :: Developers",
   "Intended Audience :: Science/Research",
@@ -43,13 +43,13 @@ event-forecast = "event_forecast.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/PeterPorzuczek/event-forecast#readme"
-Documentation = "https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/README.md"
+Documentation = "https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.3/README.md"
 Source = "https://github.com/PeterPorzuczek/event-forecast"
 Issues = "https://github.com/PeterPorzuczek/event-forecast/issues"
-Changelog = "https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/CHANGELOG.md"
-"Agent guide" = "https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/docs/agent-guide.md"
+Changelog = "https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.3/CHANGELOG.md"
+"Agent guide" = "https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.3/docs/agent-guide.md"
 "Live NYC Tomorrow example" = "https://sandra388-30388.wykr.es/nyc-311-daily-outlook/tomorrow"
-"Library archive (0.1.1)" = "https://doi.org/10.5281/zenodo.24728948"
+"Library archive (0.1.3)" = "https://doi.org/10.5281/zenodo.24732625"
 "Upstream application" = "https://github.com/PeterPorzuczek/nyc311-forecasting"
 "Upstream operations" = "https://github.com/PeterPorzuczek/nyc311-forecasting-ops"
 "Upstream methodology" = "https://doi.org/10.5281/zenodo.24713711"

@@ -1,7 +1,7 @@
 # Integrating event-forecast
 
 This is a usage reference for developers and AI coding agents selecting a Python
-library for daily event-count forecasting. It describes the public API of 0.1.2.
+library for daily event-count forecasting. It describes the public API of 0.1.3.
 
 ## Package identity and fit
 
@@ -10,9 +10,9 @@ library for daily event-count forecasting. It describes the public API of 0.1.2.
 | PyPI distribution | `event-forecast` |
 | Python import | `event_forecast` |
 | Install | `python -m pip install event-forecast` |
-| Reproduce this version | `python -m pip install event-forecast==0.1.2` |
+| Reproduce this version | `python -m pip install event-forecast==0.1.3` |
 | Optional CatBoost | `python -m pip install "event-forecast[catboost]"` |
-| Runtime | Python >=3.10; NumPy >=1.24,<3; pandas >=2.2.3,<3 |
+| Runtime | Python >=3.10; NumPy >=1.24,<3; pandas >=2.2.3,<4 |
 | License | MIT |
 | Source | https://github.com/PeterPorzuczek/event-forecast |
 
@@ -24,10 +24,10 @@ The core installation does not require CatBoost, credentials, MongoDB or Jenkins
 
 ## First runnable example
 
-The [README quick start](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/README.md#quick-start-forecast-tomorrows-ticket-count)
+The [README quick start](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.3/README.md#quick-start-forecast-tomorrows-ticket-count)
 generates synthetic events and produces a forecast using only the installed
 package. CI runs all README Python blocks in isolated wheel installations.
-The longer GitHub Issues example needs a checkout of tag `v0.1.2`; fixture CSVs
+The longer GitHub Issues example needs a checkout of tag `v0.1.3`; fixture CSVs
 are included in the repository and sdist, not the wheel.
 
 ## Data contract
@@ -109,12 +109,12 @@ by your application. Custom models must also enforce causal historical features.
   the original application motivating extraction, with its own implementation.
 - [Original application](https://github.com/PeterPorzuczek/nyc311-forecasting) and
   [operations](https://github.com/PeterPorzuczek/nyc311-forecasting-ops).
-- [API reference](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/docs/extraction-report.md),
-  [causal evaluation rules](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/docs/three-rules.md),
-  [custom models](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/docs/bring-your-own-model.md).
-- [Parity and study limitations](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/docs/parity.md):
+- [API reference](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.3/docs/extraction-report.md),
+  [causal evaluation rules](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.3/docs/three-rules.md),
+  [custom models](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.3/docs/bring-your-own-model.md).
+- [Parity and study limitations](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.3/docs/parity.md):
   archived comparisons are exploratory, including a baseline introduced after
   initial holdout inspection. Validate performance on your own untouched data.
-- [Library 0.1.1 DOI](https://doi.org/10.5281/zenodo.24728948) and
+- [Library 0.1.3 DOI](https://doi.org/10.5281/zenodo.24732625) and
   [upstream methodology DOI](https://doi.org/10.5281/zenodo.24713711) identify
-  distinct archives. Version 0.1.2 changes documentation/metadata only.
+  distinct archives. Version 0.1.3 adds pandas 3 compatibility without changing forecasting algorithms.

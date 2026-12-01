@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   test:
-    name: ${{ matrix.os }} / Python ${{ matrix.python }} / ${{ matrix.extra }}
+    name: ${{ matrix.os }} / Python ${{ matrix.python }} / pandas ${{ matrix.pandas }} / ${{ matrix.extra }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
@@ -19,6 +19,32 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python: ['3.10', '3.11', '3.12', '3.13']
         extra: [core, catboost]
+        pandas: ['2']
+        include:
+          - os: ubuntu-latest
+            python: '3.12'
+            extra: core
+            pandas: '3'
+          - os: ubuntu-latest
+            python: '3.12'
+            extra: catboost
+            pandas: '3'
+          - os: windows-latest
+            python: '3.12'
+            extra: core
+            pandas: '3'
+          - os: windows-latest
+            python: '3.12'
+            extra: catboost
+            pandas: '3'
+          - os: macos-latest
+            python: '3.12'
+            extra: core
+            pandas: '3'
+          - os: macos-latest
+            python: '3.12'
+            extra: catboost
+            pandas: '3'
     env:
       EVENT_FORECAST_EXTRA: ${{ matrix.extra }}
       PYTHONDONTWRITEBYTECODE: '1'
@@ -34,7 +60,7 @@ jobs:
       - name: Check distribution metadata
         run: python -c "import glob,subprocess,sys; subprocess.run([sys.executable,'-m','twine','check',*glob.glob('dist/*')],check=True)"
       - name: Install wheel and requested extra
-        run: python -c "import glob,subprocess,sys; wheel,=glob.glob('dist/*.whl'); suffix='[catboost]' if '${{ matrix.extra }}'=='catboost' else ''; subprocess.run([sys.executable,'-m','pip','install',wheel+suffix],check=True)"
+        run: python -c "import glob,subprocess,sys; wheel,=glob.glob('dist/*.whl'); suffix='[catboost]' if '${{ matrix.extra }}'=='catboost' else ''; major=int('${{ matrix.pandas }}'); subprocess.run([sys.executable,'-m','pip','install',wheel+suffix,f'pandas>={major},<{major+1}'],check=True)"
       - run: python -m pytest -q
       - name: Clean wheel installation and README examples
         run: python scripts/check_wheel.py ${{ matrix.extra == 'catboost' && '--catboost' || '' }}

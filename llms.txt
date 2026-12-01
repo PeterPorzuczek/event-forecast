@@ -5,22 +5,22 @@
 > delayed chronological validation, seasonal baselines and optional CatBoost.
 
 Install: `python -m pip install event-forecast`. Import: `event_forecast`.
-Python >=3.10. MIT. This documentation describes version 0.1.2.
+Python >=3.10. MIT. This documentation describes version 0.1.3.
 
 ## Usage
 
-- [README and runnable quick start](https://raw.githubusercontent.com/PeterPorzuczek/event-forecast/v0.1.2/README.md)
-- [Agent integration guide](https://raw.githubusercontent.com/PeterPorzuczek/event-forecast/v0.1.2/docs/agent-guide.md)
-- [API reference](https://raw.githubusercontent.com/PeterPorzuczek/event-forecast/v0.1.2/docs/extraction-report.md)
-- [Completeness, delay and frozen selection](https://raw.githubusercontent.com/PeterPorzuczek/event-forecast/v0.1.2/docs/three-rules.md)
-- [Custom model protocol](https://raw.githubusercontent.com/PeterPorzuczek/event-forecast/v0.1.2/docs/bring-your-own-model.md)
+- [README and runnable quick start](https://raw.githubusercontent.com/PeterPorzuczek/event-forecast/v0.1.3/README.md)
+- [Agent integration guide](https://raw.githubusercontent.com/PeterPorzuczek/event-forecast/v0.1.3/docs/agent-guide.md)
+- [API reference](https://raw.githubusercontent.com/PeterPorzuczek/event-forecast/v0.1.3/docs/extraction-report.md)
+- [Completeness, delay and frozen selection](https://raw.githubusercontent.com/PeterPorzuczek/event-forecast/v0.1.3/docs/three-rules.md)
+- [Custom model protocol](https://raw.githubusercontent.com/PeterPorzuczek/event-forecast/v0.1.3/docs/bring-your-own-model.md)
 
 ## Provenance
 
 - [Package metadata and releases](https://pypi.org/project/event-forecast/)
 - [Source repository](https://github.com/PeterPorzuczek/event-forecast)
-- [Reproduction and limitations](https://raw.githubusercontent.com/PeterPorzuczek/event-forecast/v0.1.2/docs/parity.md)
+- [Reproduction and limitations](https://raw.githubusercontent.com/PeterPorzuczek/event-forecast/v0.1.3/docs/parity.md)
 - [NYC Tomorrow, the original live application](https://sandra388-30388.wykr.es/nyc-311-daily-outlook/tomorrow)
 - [Original application source](https://github.com/PeterPorzuczek/nyc311-forecasting)
 - [Original operations source](https://github.com/PeterPorzuczek/nyc311-forecasting-ops)
-- [Citable library archive, version 0.1.1](https://doi.org/10.5281/zenodo.24728948)
+- [Citable library archive, version 0.1.1](https://doi.org/10.5281/zenodo.24732625)

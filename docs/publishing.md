@@ -1,5 +1,11 @@
 # Build and release instructions
 
+Version 0.1.3 allows pandas 2 and 3. Forecasting algorithms are unchanged.
+The library has independent author metadata without institutional affiliation.
+Its version DOI is https://doi.org/10.5281/zenodo.24732625. The previous
+0.1.2 version is archived at https://doi.org/10.5281/zenodo.24732506.
+Existing PyPI files and published archival files are never replaced.
+
 Version 0.1.2 updates the README, discovery metadata, project links and integration
 documentation. The forecasting implementation and dependencies are unchanged.
 Its [PyPI page](https://pypi.org/project/event-forecast/0.1.2/) uses the README
@@ -68,12 +74,12 @@ gh workflow run publish.yml --ref main -f publish=false
 ```
 
 After the checks pass, tag that commit with the exact package version and run
-the following commands, replacing `v0.1.2` with the new release version:
+the following commands, replacing `v0.1.3` with the new release version:
 
 ```bash
-git tag v0.1.2
-git push origin v0.1.2
-gh workflow run publish.yml --ref v0.1.2 -f publish=true
+git tag v0.1.3
+git push origin v0.1.3
+gh workflow run publish.yml --ref v0.1.3 -f publish=true
 ```
 
 Pushing a tag alone does not publish. The workflow rebuilds and tests both

@@ -1,15 +1,16 @@
 cff-version: 1.2.0
-message: "Cite the installed library version. The 0.1.1 archive and upstream methodology have separate DOIs in references."
+message: "Cite the installed library version. The independent library and upstream methodology have separate DOI archives."
 title: "event-forecast: daily event-count forecasting in Python"
 type: software
-version: 0.1.2
+version: 0.1.3
+doi: 10.5281/zenodo.24732625
 date-released: 2026-12-01
-url: "https://github.com/PeterPorzuczek/event-forecast/releases/tag/v0.1.2"
+url: "https://github.com/PeterPorzuczek/event-forecast/releases/tag/v0.1.3"
 license: MIT
 authors:
   - family-names: Porzuczek
     given-names: Piotr
-    affiliation: "University of Gdansk"
+    email: "peter-porzuczek@outlook.com"
 repository-code: "https://github.com/PeterPorzuczek/event-forecast"
 references:
   - type: software
