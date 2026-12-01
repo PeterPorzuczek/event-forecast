@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Cite this extraction and the upstream archived methodology in references."
+title: "event-forecast: explicit completeness, causal delay and frozen model selection"
+type: software
+version: 0.1.0
+date-released: 2026-12-01
+license: MIT
+authors:
+  - family-names: Porzuczek
+    given-names: Piotr
+repository-code: "https://github.com/PeterPorzuczek/event-forecast"
+references:
+  - type: software
+    title: nyc311-forecasting
+    version: 1.1.1
+    authors:
+      - family-names: Porzuczek
+        given-names: Piotr
+    doi: 10.5281/zenodo.24713711
+    url: "https://github.com/PeterPorzuczek/nyc311-forecasting/tree/v1.1.1"

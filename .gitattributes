@@ -1,0 +1,7 @@
+* text=auto
+examples/**/events.csv -text
+examples/**/coverage.json -text
+examples/**/fetch_manifest.json -text
+examples/**/issue_labels.csv -text
+examples/**/labels.csv -text
+examples/github_level_experiment.json -text

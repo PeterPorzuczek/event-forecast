@@ -1,0 +1,44 @@
+# Standalone event-forecast implementation plan
+
+**Goal:** Extract the supplied v1.1.1 methodology into an independent 0.1.0 library without modifying either source repository or the running deployment.
+
+**Architecture:** A src-layout package owns coverage validation, neutral panel preparation, cutoff-aware baselines and causal CatBoost features, immutable validation/selection records, paired comparisons, and safe JSON/native model persistence. Network export and application orchestration are excluded. Core depends only on NumPy and pandas; CatBoost is optional and lazy. Public functions return values, with filesystem work confined to I/O and CLI modules.
+
+**Spec:** User attachment dated 2026-12-01 plus the explicit instruction to pull latest source changes and leave original code unchanged.
+
+**Reference:** v1.1.1 is 8cd0d97095b7eacf4df6edaf00804d82ab3de035. Read-only source checkout after pull is b8b5ba1. Relevant extraction modules do not differ between these revisions. Source environment: Python3.12.3, NumPy2.1.3, pandas2.2.3, CatBoost1.2.10. PyPI event-forecast JSON endpoint returned404 on2026-12-01; this is a name check, not a reservation.
+
+## Decisions
+
+- `CoverageSpec` is immutable; its JSON reader accepts archived start_date/end_date as well as canonical start/end and rejects conflicting values. Explicit groups are never expanded or assigned an implicit OTHER.
+- Baselines infer group order from a validated prepared panel at fit. Predictions enforce target minus lag_days+1; evaluation also truncates training to that cutoff. Built-in CatBoost refuses prediction with weights fitted after the requested cutoff.
+- `chronological_folds` returns an immutable FoldPlan. `evaluate` returns validation-only immutable records; `select` rejects holdout records and freezes scores, scope, lag/refit policy and model specifications. `holdout_report` only scores dates after validation and checks the requested model definitions against the frozen record. The CLI writes selection.json before any holdout scoring.
+- Candidate names retain neutral archived identifiers (seasonal_naive, weekday_mean4, rolling_mean28, catboost_mae). Public baseline classes have descriptive names. CatBoost feature names/column order retain their numeric meaning with neutral group/count columns; holiday flags default off.
+- Save baselines as allowlisted JSON. CatBoost uses JSON metadata and its native CBM file; no dynamic imports or executable serialization on load.
+- Bundle byte-identical GitHub event/coverage files and record hashes. Runtime dependencies use ranges; parity evidence records actual versions. Baselines must match exact archived rational metrics; CatBoost tolerance is documented and never tuned to mask differences.
+- Create a private GitHub repository after local verification; run the requested24-cell OS/Python/extra CI matrix there. No PyPI/TestPyPI upload or Jenkins action.
+- If extraction reveals an original bug or ambiguity, stop and describe it as explicitly requested.
+
+## Tasks
+
+- [x] Port panel/calendar/comparison tests; implement CoverageSpec, typed errors, panel and comparison.
+- [x] Implement tested cutoff-aware baselines, original rounding, immutable folds/evaluation/selection/holdout.
+- [x] Extract optional CatBoost features/model with one-thread deterministic parity and safe native persistence.
+- [x] Reproduce both archived datasets and bootstrap; save exact numerical evidence and all deviations.
+- [x] Add thin I/O/CLI, README quickstart/full experiment, custom-model and three-rules docs, license/citation/changelog.
+- [x] Build/test wheel and sdist, clean core-only and extra installs, static import/dependency checks, fresh code review.
+- [ ] Create/push new private repository, run CI matrix and artifact checks, report API/dependencies/parity/limits and source clean status.
+
+## Review focus
+
+Empty complete days versus incomplete observations; duplicate/conflicting identities; timezone/DST date boundaries; poison values after each cutoff; immutable selection and no holdout reuse as validation; changed model parameters between selection and holdout; missing/untrusted model files; optional import without CatBoost; group order and exact rounding/parity; existing source repositories untouched.
+
+## Ledger
+
+2026-12-01: Source pulled (already up to date); source and operations working trees clean. New sibling repository initialized. No source modifications, server access or deployment commands used.
+
+2026-12-01: Extraction paused under the user's explicit stop-on-original-bug instruction. Independent review and a second read-only reproduction confirmed unsigned integer underflow in upstream and extracted paired_mae_interval. See review-stop.md. No GitHub repository, commit, deployment or package publication has been made. This working tree is unfinished; a newly added regression test for the separate extraction-only holdout factory issue is intentionally failing pending implementation. Existing archived numerical parity tests passed before this finding.
+
+2026-12-01: User authorized the unsigned arithmetic repair in both repositories and an upstream v1.1.2 release, retaining v1.1.1 unchanged. Regression tests reproduced the error before repair. A review caught float operand precision loss, so the final repair preserves Python integer arithmetic until the paired difference is computed. All 36 comparison tests passed and four archived full reports matched exactly. The new holdout guard is repaired and reviewed. Upstream fix committed as e9a6c727e64318b5249173ced9be43a9660595b3. Packaging, full standalone suite and final review are in progress. No Jenkins action or ops edits.
+
+2026-12-01: Upstream v1.1.2 published with 216 successful hosted tests and exact archived comparison replay. Standalone final local suite: 91 passed, zero failures/errors/skips; NumPy2.5.5, pandas2.3.3, CatBoost1.2.10, Python3.12.3. Ruff, pip check, build, twine check, CLI and isolated core/extra README runs passed. Final review approved after a local-file-only CSV reader fix. Lower dependency bounds exclude pandas releases predating NumPy2 compatibility and retain the CatBoost version used in reproduction. Next: create the separate private repository and verify all 24 hosted matrix cells.

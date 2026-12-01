@@ -1,0 +1,48 @@
+{
+  "source_repository": "https://github.com/PeterPorzuczek/nyc311-forecasting",
+  "source_tag": "v1.1.1",
+  "source_tag_commit": "8cd0d97095b7eacf4df6edaf00804d82ab3de035",
+  "doi": "10.5281/zenodo.24713711",
+  "files": [
+    {
+      "path": "examples/github_categories/coverage.json",
+      "sha256": "3142bd20c3b18de98b02cc225ae03b4297a575d5a067d287b47b385931c715b0",
+      "bytes": 6520
+    },
+    {
+      "path": "examples/github_categories/events.csv",
+      "sha256": "24ce1cebbcff231cbe7bad6713b5c304ab9aea28e5dc8b62925219e696342172",
+      "bytes": 258620
+    },
+    {
+      "path": "examples/github_categories/fetch_manifest.json",
+      "sha256": "fe8b2918d9d37be0f3966bc9e4fdb6218580db6af6d5cbf88e8492e7d0893e68",
+      "bytes": 16194
+    },
+    {
+      "path": "examples/github_categories/labels.csv",
+      "sha256": "46a4f4fcbdbb1f03e08d154fbef2adfa2f6f81db9fc692e837c7dda634268990",
+      "bytes": 236090
+    },
+    {
+      "path": "examples/github_issues_v1/coverage.json",
+      "sha256": "4b81cebb92c3c7d669ce2ffa0ffe564a779313f4460d26dbd1861ad54ef80356",
+      "bytes": 4101
+    },
+    {
+      "path": "examples/github_issues_v1/events.csv",
+      "sha256": "bb881ddb250e29e325c4f5a2aaedcd134afbc3d4e7af7450fe1507e448ebcf4d",
+      "bytes": 171090
+    },
+    {
+      "path": "examples/github_issues_v1/fetch_manifest.json",
+      "sha256": "0e29e9cbf671c0c1cf52f13fa853835808de315612de6a62ad88315bb90112b5",
+      "bytes": 3518
+    },
+    {
+      "path": "examples/github_level_experiment.json",
+      "sha256": "944f69ebdf4490154e900cb8625ef4ea574320c6ddf7f3424e585a2fa44185ac",
+      "bytes": 320
+    }
+  ]
+}
