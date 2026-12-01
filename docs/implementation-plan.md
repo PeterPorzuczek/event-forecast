@@ -27,7 +27,7 @@
 - [x] Reproduce both archived datasets and bootstrap; save exact numerical evidence and all deviations.
 - [x] Add thin I/O/CLI, README quickstart/full experiment, custom-model and three-rules docs, license/citation/changelog.
 - [x] Build/test wheel and sdist, clean core-only and extra installs, static import/dependency checks, fresh code review.
-- [ ] Create/push new private repository, run CI matrix and artifact checks, report API/dependencies/parity/limits and source clean status.
+- [x] Create/push new private repository, run CI matrix and artifact checks, report API/dependencies/parity/limits and source clean status.
 
 ## Review focus
 
@@ -42,3 +42,5 @@ Empty complete days versus incomplete observations; duplicate/conflicting identi
 2026-12-01: User authorized the unsigned arithmetic repair in both repositories and an upstream v1.1.2 release, retaining v1.1.1 unchanged. Regression tests reproduced the error before repair. A review caught float operand precision loss, so the final repair preserves Python integer arithmetic until the paired difference is computed. All 36 comparison tests passed and four archived full reports matched exactly. The new holdout guard is repaired and reviewed. Upstream fix committed as e9a6c727e64318b5249173ced9be43a9660595b3. Packaging, full standalone suite and final review are in progress. No Jenkins action or ops edits.
 
 2026-12-01: Upstream v1.1.2 published with 216 successful hosted tests and exact archived comparison replay. Standalone final local suite: 91 passed, zero failures/errors/skips; NumPy2.5.5, pandas2.3.3, CatBoost1.2.10, Python3.12.3. Ruff, pip check, build, twine check, CLI and isolated core/extra README runs passed. Final review approved after a local-file-only CSV reader fix. Lower dependency bounds exclude pandas releases predating NumPy2 compatibility and retain the CatBoost version used in reproduction. Next: create the separate private repository and verify all 24 hosted matrix cells.
+
+2026-12-01: Completed and published private GitHub release v0.1.0 at a90c29534e186566fa74f3f12936d60f7c16a56c. All 24 matrix cells passed in https://github.com/PeterPorzuczek/event-forecast/actions/runs/46714704034. The wheel checker now resolves filesystem aliases on macOS; one job was retried after waiting for a runner. Release assets include wheel, sdist, verification, full API/differences report, parity results, fixture provenance and SHA256 hashes. Downloaded assets were verified against the manifest. No PyPI/TestPyPI publication or Jenkins action. This final ledger update changes documentation only; the tested release tag remains fixed.
