@@ -7,6 +7,9 @@
 - Add a manually dispatched, tag-checked Trusted Publishing workflow with
   distribution tests, a separate OIDC upload job and PyPI attestations.
 - Make the GitHub repository public. Preserve the existing v0.1.0 tag and assets.
+- Archive version 0.1.1 on Zenodo with its own
+  [DOI 10.5281/zenodo.24728948](https://doi.org/10.5281/zenodo.24728948),
+  including the exact tagged source, published distributions and verification report.
 - Forecasting code and numerical results are unchanged from 0.1.0;
   the only runtime edit is the package version string.
 

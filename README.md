@@ -4,6 +4,8 @@ Daily event-count forecasting with explicit completeness, causal information del
 and a model decision frozen before holdout scoring. A standalone extraction of
 [nyc311-forecasting v1.1.1](https://doi.org/10.5281/zenodo.24713711).
 
+[Citable archive of version 0.1.1](https://doi.org/10.5281/zenodo.24728948).
+
 Python 3.10 or later. Core dependencies: NumPy and pandas. MIT licensed.
 
 ```bash
@@ -114,8 +116,17 @@ research decision into an untouched confirmatory experiment. See the parity note
 
 ## Citation
 
-Please cite the upstream archived methodology and data,
+Cite version 0.1.1 of this library as:
+
+Porzuczek, P. (2026). *event-forecast 0.1.1: daily event-count forecasting with
+explicit completeness and frozen model selection* (Version 0.1.1) [Computer software].
+Zenodo. [https://doi.org/10.5281/zenodo.24728948](https://doi.org/10.5281/zenodo.24728948).
+
+Use the version DOI when citing reproducible results. The
+[concept DOI 10.5281/zenodo.24728947](https://doi.org/10.5281/zenodo.24728947)
+covers all versions of this library. Machine-readable citation metadata is in
+[CITATION.cff](https://github.com/PeterPorzuczek/event-forecast/blob/main/CITATION.cff).
+
+Also cite the upstream archived methodology and data,
 [DOI 10.5281/zenodo.24713711](https://doi.org/10.5281/zenodo.24713711),
-and identify the installed `event-forecast` version when using this extraction. The DOI belongs to
-the source release, not to this new package; machine-readable metadata is in
-[CITATION.cff](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.1/CITATION.cff).
+when using the extracted methods or archived study fixtures.

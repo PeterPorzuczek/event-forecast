@@ -76,4 +76,23 @@ PyPI in a fresh environment and run the README examples. Attach the exact
 uploaded distributions to the corresponding GitHub release.
 
 Never reuse or move a published version tag. Do not assign the upstream Zenodo
-DOI to this package; a separate archive needs its own record.
+DOI to this package.
+
+## Zenodo archive
+
+The independent 0.1.1 library release is archived at
+[DOI 10.5281/zenodo.24728948](https://doi.org/10.5281/zenodo.24728948).
+The [concept DOI 10.5281/zenodo.24728947](https://doi.org/10.5281/zenodo.24728947)
+identifies all versions of this library. Use the version DOI for reproducible results.
+
+The single `event-forecast-0.1.1.zip` archive contains all 52 tracked source files
+from commit `c5d2957a3d4fc14eca86a02c41cb764a7aebfaa5`, byte-for-byte, plus a
+`release-artifacts/` directory with the exact PyPI wheel and sdist, their SHA256
+manifest, the public-index installation verification report and an archive manifest.
+The public Zenodo download was compared with the prepared archive and is identical.
+Its SHA256 is `85a293aa418fb8c8023ec46d5c1d74e9733dd89d123fa1c137fca55705370e0c`.
+
+The record is public, has resource type Software and license MIT, and relates the
+library to its GitHub/PyPI release and the upstream methodology DOI. Subsequent
+archives should be created as new versions of this library's Zenodo record so
+the concept DOI continues to identify the same project.

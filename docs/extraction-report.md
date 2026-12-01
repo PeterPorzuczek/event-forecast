@@ -1,5 +1,9 @@
 # Extraction report, 0.1.1
 
+The independent library release is archived at
+[DOI 10.5281/zenodo.24728948](https://doi.org/10.5281/zenodo.24728948).
+Its upstream methodology retains the separate DOI cited below.
+
 ## Public API
 
 All symbols below are imported from `event_forecast` unless qualified otherwise.

@@ -66,3 +66,14 @@ installed the CatBoost extra, and passed pip check. PyPI distribution hashes mat
 the exact CI artifacts attached to the GitHub release. The v0.1.0 tag and assets
 remain unchanged. This completion entry and publication-status edits are
 documentation only and do not move the tested v0.1.1 tag.
+
+2026-12-01: At the user's explicit request, archived event-forecast 0.1.1 on
+Zenodo as https://doi.org/10.5281/zenodo.24728948 (concept DOI:
+10.5281/zenodo.24728947). The archive was constructed from the immutable v0.1.1
+tag plus the exact published distributions and verification evidence. All 52
+source files were checked against Git blobs; both distribution SHA256 hashes
+match PyPI. The public Zenodo ZIP matches the local archive byte-for-byte
+(435156 bytes, SHA256 85a293aa418fb8c8023ec46d5c1d74e9733dd89d123fa1c137fca55705370e0c).
+Both DOI links resolve with HTTP 200 to the published record. README,
+CITATION.cff and release documentation now identify this independent library DOI
+while preserving the upstream reference DOI and existing release tags/assets.
