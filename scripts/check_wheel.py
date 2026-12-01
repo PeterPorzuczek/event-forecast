@@ -45,7 +45,7 @@ def main():
                 "-I",
                 "-c",
                 "import event_forecast; from pathlib import Path; "
-                f"assert Path(event_forecast.__file__).is_relative_to(Path({str(environment)!r}))",
+                f"assert Path(event_forecast.__file__).resolve().is_relative_to(Path({str(environment)!r}).resolve())",
             ],
             check=True,
             env=env,
