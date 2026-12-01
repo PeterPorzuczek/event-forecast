@@ -11,7 +11,7 @@ from .selection import Selection, HoldoutReport, select, holdout_report
 from .comparison import paired_mae_interval
 from .catboost_model import CatBoostConfig, CatBoostCountModel
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 __all__ = ["CoverageSpec", "prepare_daily_panel", "ValidationError", "ModelingError", "OptionalDependencyError"]
 __all__ += [
     "LastMatchingWeekday",

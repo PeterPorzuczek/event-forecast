@@ -4,21 +4,33 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "event-forecast"
-version = "0.1.1"
-description = "Daily event forecasts with explicit coverage, causal information delays and frozen selection"
+version = "0.1.2"
+description = "Daily event-count forecasting for tickets, issues and service requests, with explicit data completeness and optional CatBoost"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{name = "Piotr Porzuczek"}]
+keywords = [
+  "time-series", "forecasting", "event-counts", "daily-forecast",
+  "count-data", "demand-forecasting", "ticket-volume", "service-requests",
+  "github-issues", "data-completeness", "backtesting", "model-selection",
+  "seasonal-baseline", "catboost", "pandas", "nyc311",
+]
 dependencies = ["numpy>=1.24,<3", "pandas>=2.2.3,<3"]
 classifiers = [
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Natural Language :: English",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: Software Development :: Libraries :: Python Modules",
   "Typing :: Typed",
 ]
 
@@ -30,9 +42,18 @@ test = ["pytest>=8,<10"]
 event-forecast = "event_forecast.cli:main"
 
 [project.urls]
+Homepage = "https://github.com/PeterPorzuczek/event-forecast#readme"
+Documentation = "https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/README.md"
 Source = "https://github.com/PeterPorzuczek/event-forecast"
 Issues = "https://github.com/PeterPorzuczek/event-forecast/issues"
-"Source archive" = "https://doi.org/10.5281/zenodo.24713711"
+Changelog = "https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/CHANGELOG.md"
+"Agent guide" = "https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.2/docs/agent-guide.md"
+"Live NYC Tomorrow example" = "https://sandra388-30388.wykr.es/nyc-311-daily-outlook/tomorrow"
+"Library archive (0.1.1)" = "https://doi.org/10.5281/zenodo.24728948"
+"Upstream application" = "https://github.com/PeterPorzuczek/nyc311-forecasting"
+"Upstream operations" = "https://github.com/PeterPorzuczek/nyc311-forecasting-ops"
+"Upstream methodology" = "https://doi.org/10.5281/zenodo.24713711"
+Author = "https://porzuczek.pl/"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,5 +1,10 @@
 # Build and release instructions
 
+Version 0.1.2 updates the README, discovery metadata, project links and integration
+documentation. The forecasting implementation and dependencies are unchanged.
+Its [PyPI page](https://pypi.org/project/event-forecast/0.1.2/) uses the README
+from this release. The 0.1.1 Zenodo DOI below remains specific to that archive.
+
 Version 0.1.1 was published to [PyPI](https://pypi.org/project/event-forecast/0.1.1/)
 on 2026-12-01 through [this workflow run](https://github.com/PeterPorzuczek/event-forecast/actions/runs/46723706826).
 The GitHub repository is public. The earlier GitHub-only v0.1.0
@@ -47,20 +52,22 @@ See the official [PyPI setup guide](https://docs.pypi.org/trusted-publishers/cre
 ## Release
 
 Update the version in `pyproject.toml`, `src/event_forecast/__init__.py` and
-`CITATION.cff`, update the changelog, and wait for CI. Then test the publication
-workflow without uploading:
+`CITATION.cff`, update the changelog and versioned documentation links, and wait
+for CI. A prior version's DOI must stay attached to that version, not be copied
+as the DOI of a new release. To optionally test the publication workflow without
+uploading:
 
 ```bash
 gh workflow run publish.yml --ref main -f publish=false
 ```
 
 After the checks pass, tag that commit with the exact package version and run
-the following commands, replacing `v0.1.1` with the new release version:
+the following commands, replacing `v0.1.2` with the new release version:
 
 ```bash
-git tag v0.1.1
-git push origin v0.1.1
-gh workflow run publish.yml --ref v0.1.1 -f publish=true
+git tag v0.1.2
+git push origin v0.1.2
+gh workflow run publish.yml --ref v0.1.2 -f publish=true
 ```
 
 Pushing a tag alone does not publish. The workflow rebuilds and tests both

@@ -20,7 +20,7 @@ def main():
         assert "event_forecast/py.typed" in archive.namelist()
         assert not any(name.startswith(("nyc311/", "tests/", "examples/")) for name in archive.namelist())
     snippets = re.findall(r"```python\n(.*?)```", (root / "README.md").read_text(encoding="utf-8"), re.S)
-    assert len(snippets) == 2
+    assert len(snippets) == 3  # Forecast quick start, completeness, frozen selection.
     with tempfile.TemporaryDirectory(prefix="event-forecast-wheel-") as temporary:
         environment = Path(temporary) / "environment"
         venv.create(environment, with_pip=True)

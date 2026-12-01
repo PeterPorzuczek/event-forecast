@@ -1,8 +1,9 @@
-# Extraction report, 0.1.1
+# Extraction report, 0.1.2
 
-The independent library release is archived at
+The independent 0.1.1 library release is archived at
 [DOI 10.5281/zenodo.24728948](https://doi.org/10.5281/zenodo.24728948).
-Its upstream methodology retains the separate DOI cited below.
+Version 0.1.2 updates documentation and metadata without changing the forecasting
+implementation. Its upstream methodology retains the separate DOI cited below.
 
 ## Public API
 
@@ -34,7 +35,7 @@ All symbols below are imported from `event_forecast` unless qualified otherwise.
 | `HoldoutReport` | Separate scored comparisons linked to the frozen decision digest, with `.selected` access. |
 | `holdout_report` | Verify each refit's definition against Selection, then score the reserved holdout without choosing a new winner. |
 | `paired_mae_interval` | Paired circular date-block bootstrap of candidate-minus-reference MAE. |
-| `__version__` | Package version `0.1.1`. |
+| `__version__` | Package version `0.1.2`. |
 | `io.read_events` | Read a local CSV while preserving string event IDs and labels. |
 | `io.read_coverage` | Read an explicit local coverage JSON document. |
 | `io.write_json` | Exclusively create a UTF-8 JSON file, refusing overwrites. |

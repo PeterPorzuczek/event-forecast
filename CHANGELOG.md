@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.2 (2026-12-01)
+
+- Explain daily ticket, issue and service-request forecasting with a self-contained
+  quick start, input contract and links to the NYC Tomorrow live application.
+- Document the origin of the extracted library and link its original application,
+  operations repository, data source, archived study and author.
+- Add PyPI keywords, audience/topic classifiers and descriptive project links;
+  distinguish the library's 0.1.1 DOI from the upstream methodology DOI.
+- Add an agent integration guide and `llms.txt` documentation index, included in
+  the sdist. Execute all three README Python examples in distribution checks.
+- Forecasting algorithms, dependency requirements and numerical results are
+  unchanged. The only runtime edit is the package version string.
+
 ## 0.1.1 (2026-12-01)
 
 - Publish the first [PyPI release](https://pypi.org/project/event-forecast/0.1.1/) and document installation with

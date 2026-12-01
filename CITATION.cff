@@ -1,11 +1,10 @@
 cff-version: 1.2.0
-message: "Cite this library using its version DOI, and also cite the upstream archived methodology."
-title: "event-forecast 0.1.1: daily event-count forecasting with explicit completeness and frozen model selection"
+message: "Cite the installed library version. The 0.1.1 archive and upstream methodology have separate DOIs in references."
+title: "event-forecast: daily event-count forecasting in Python"
 type: software
-version: 0.1.1
+version: 0.1.2
 date-released: 2026-12-01
-doi: 10.5281/zenodo.24728948
-url: "https://zenodo.org/records/24728948"
+url: "https://github.com/PeterPorzuczek/event-forecast/releases/tag/v0.1.2"
 license: MIT
 authors:
   - family-names: Porzuczek
@@ -13,6 +12,14 @@ authors:
     affiliation: "University of Gdansk"
 repository-code: "https://github.com/PeterPorzuczek/event-forecast"
 references:
+  - type: software
+    title: "event-forecast 0.1.1: daily event-count forecasting with explicit completeness and frozen model selection"
+    version: 0.1.1
+    authors:
+      - family-names: Porzuczek
+        given-names: Piotr
+    doi: 10.5281/zenodo.24728948
+    url: "https://zenodo.org/records/24728948"
   - type: software
     title: nyc311-forecasting
     version: 1.1.1
