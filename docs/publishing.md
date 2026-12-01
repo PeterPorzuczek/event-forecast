@@ -1,12 +1,13 @@
 # Build and release instructions
 
-No release has been uploaded to PyPI or TestPyPI as part of this extraction.
-On 2026-12-01, the [PyPI JSON endpoint](https://pypi.org/pypi/event-forecast/json)
-returned HTTP 404. The working name appears available; this is not a reservation.
-Recheck it before any later publication. If it has become unavailable, discuss a
-new name instead of silently publishing under another one.
+Version 0.1.1 is prepared for the first PyPI publication, separately authorized
+on 2026-12-01. The GitHub repository is public. The earlier GitHub-only v0.1.0
+tag and release assets remain unchanged. Forecasting code is identical apart
+from the package version string.
 
-From a clean checkout, use an isolated virtual environment:
+## Build and verify locally
+
+From a clean checkout, use an isolated virtual environment and an empty `dist/`:
 
 ```bash
 python -m pip install ".[test,catboost]" build twine
@@ -17,17 +18,59 @@ python scripts/check_wheel.py
 python scripts/check_wheel.py --catboost
 ```
 
-`python -m build` builds the sdist and a wheel from that sdist. CI runs the same
-distribution checks on every OS/Python/extra combination. The wheel contains only
-the package and metadata; the sdist also carries the documentation, tests, scripts
-and bundled offline fixtures. No lockfile constrains a consuming application.
+`python -m build` builds the sdist and a wheel from that sdist. CI checks the
+distributions on Linux, Windows and macOS with Python 3.10 through 3.13, both
+with and without CatBoost. The wheel contains only the package and metadata;
+the sdist also carries documentation, tests, scripts and offline fixtures.
+No lockfile constrains a consuming application.
 
-Only after explicit release authorization, use your own PyPI/TestPyPI credentials
-or configure trusted publishing. Standard Twine commands for that future step are
-`python -m twine upload --repository testpypi dist/*` and
-`python -m twine upload dist/*`. These are instructions, not CI actions. The
-workflow has read-only repository permissions and contains no publishing job.
+## Trusted Publisher setup (once)
 
-See the official [PyPA packaging tutorial](https://packaging.python.org/en/latest/tutorials/packaging-projects/)
-for account and trusted-publishing setup. Do not assign the upstream Zenodo DOI
-to this package; a separate archive would require its own record.
+In the PyPI account's [Publishing settings](https://pypi.org/manage/account/publishing/),
+add a pending GitHub publisher with these exact values:
+
+| Field | Value |
+| --- | --- |
+| PyPI project name | `event-forecast` |
+| Owner | `PeterPorzuczek` |
+| Repository | `event-forecast` |
+| Workflow filename | `publish.yml` |
+| Environment | `pypi` |
+
+The repository's `pypi` environment permits deployment from `v*` tags only.
+The first successful upload creates the PyPI project; a pending publisher does
+not reserve the package name. Later releases use the same publisher.
+See the official [PyPI setup guide](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/).
+
+## Release
+
+Update the version in `pyproject.toml`, `src/event_forecast/__init__.py` and
+`CITATION.cff`, update the changelog, and wait for CI. Then test the publication
+workflow without uploading:
+
+```bash
+gh workflow run publish.yml --ref main -f publish=false
+```
+
+After the checks pass, tag that commit with the exact package version and run:
+
+```bash
+git tag v0.1.1
+git push origin v0.1.1
+gh workflow run publish.yml --ref v0.1.1 -f publish=true
+```
+
+Pushing a tag alone does not publish. The workflow rebuilds and tests both
+distributions before its separate upload job runs. Uploads require a matching
+`v<version>` tag, the `pypi` environment and a configured Trusted Publisher.
+Only the upload job has `id-token: write`; no long-lived PyPI token is stored.
+PyPA's publish action includes provenance attestations. A dry run skips upload.
+See the official [PyPI publishing guide](https://docs.pypi.org/trusted-publishers/using-a-publisher/).
+
+After publication, verify the version and hashes through the
+[PyPI JSON API](https://pypi.org/pypi/event-forecast/json), then install from
+PyPI in a fresh environment and run the README examples. Attach the exact
+uploaded distributions to the corresponding GitHub release.
+
+Never reuse or move a published version tag. Do not assign the upstream Zenodo
+DOI to this package; a separate archive needs its own record.

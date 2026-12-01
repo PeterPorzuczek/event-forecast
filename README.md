@@ -5,13 +5,11 @@ and a model decision frozen before holdout scoring. A standalone extraction of
 [nyc311-forecasting v1.1.1](https://doi.org/10.5281/zenodo.24713711).
 
 Python 3.10 or later. Core dependencies: NumPy and pandas. MIT licensed.
-Version 0.1.0 is prepared for installation from this repository; it has **not**
-been published to PyPI or TestPyPI.
 
 ```bash
-python -m pip install .
+python -m pip install event-forecast
 # Optional fixed CPU CatBoost candidate:
-python -m pip install ".[catboost]"
+python -m pip install "event-forecast[catboost]"
 ```
 
 ## First example: missing is not zero
@@ -94,12 +92,12 @@ half-up rounded per group. Totals are sums of those rounded group counts.
 
 ## Documentation and verification
 
-- [The three rules and their limits](docs/three-rules.md)
-- [Bring your own model](docs/bring-your-own-model.md)
-- [API, dependencies and extraction differences](docs/extraction-report.md)
-- [Exact parity results and fixture provenance](docs/parity.md)
-- [Building and publishing instructions](docs/publishing.md)
-- [Changelog](CHANGELOG.md)
+- [The three rules and their limits](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.1/docs/three-rules.md)
+- [Bring your own model](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.1/docs/bring-your-own-model.md)
+- [API, dependencies and extraction differences](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.1/docs/extraction-report.md)
+- [Exact parity results and fixture provenance](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.1/docs/parity.md)
+- [Building and publishing instructions](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.1/docs/publishing.md)
+- [Changelog](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.1/CHANGELOG.md)
 
 ```bash
 python -m pip install ".[test,catboost]"
@@ -118,6 +116,6 @@ research decision into an untouched confirmatory experiment. See the parity note
 
 Please cite the upstream archived methodology and data,
 [DOI 10.5281/zenodo.24713711](https://doi.org/10.5281/zenodo.24713711),
-and identify `event-forecast` 0.1.0 when using this extraction. The DOI belongs to
+and identify the installed `event-forecast` version when using this extraction. The DOI belongs to
 the source release, not to this new package; machine-readable metadata is in
-[CITATION.cff](CITATION.cff).
+[CITATION.cff](https://github.com/PeterPorzuczek/event-forecast/blob/v0.1.1/CITATION.cff).

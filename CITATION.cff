@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Cite this extraction and the upstream archived methodology in references."
 title: "event-forecast: explicit completeness, causal delay and frozen model selection"
 type: software
-version: 0.1.0
+version: 0.1.1
 date-released: 2026-12-01
 license: MIT
 authors:

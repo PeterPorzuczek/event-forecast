@@ -44,3 +44,12 @@ Empty complete days versus incomplete observations; duplicate/conflicting identi
 2026-12-01: Upstream v1.1.2 published with 216 successful hosted tests and exact archived comparison replay. Standalone final local suite: 91 passed, zero failures/errors/skips; NumPy2.5.5, pandas2.3.3, CatBoost1.2.10, Python3.12.3. Ruff, pip check, build, twine check, CLI and isolated core/extra README runs passed. Final review approved after a local-file-only CSV reader fix. Lower dependency bounds exclude pandas releases predating NumPy2 compatibility and retain the CatBoost version used in reproduction. Next: create the separate private repository and verify all 24 hosted matrix cells.
 
 2026-12-01: Completed and published private GitHub release v0.1.0 at a90c29534e186566fa74f3f12936d60f7c16a56c. All 24 matrix cells passed in https://github.com/PeterPorzuczek/event-forecast/actions/runs/46714704034. The wheel checker now resolves filesystem aliases on macOS; one job was retried after waiting for a runner. Release assets include wheel, sdist, verification, full API/differences report, parity results, fixture provenance and SHA256 hashes. Downloaded assets were verified against the manifest. No PyPI/TestPyPI publication or Jenkins action. This final ledger update changes documentation only; the tested release tag remains fixed.
+
+## Separately authorized public publication
+
+2026-12-01: The user explicitly requested a public repository and actual PyPI
+publication under `event-forecast`. Repository visibility was changed to public.
+Version 0.1.1 updates installation documentation and adds a manually dispatched
+Trusted Publishing workflow. The existing v0.1.0 tag and assets are preserved;
+the only change under `src/` is `__version__`. The GitHub `pypi` environment
+permits `v*` tags only. PyPI account binding and the first upload remain pending.

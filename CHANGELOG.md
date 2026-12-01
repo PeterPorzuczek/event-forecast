@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1 (2026-12-01)
+
+- Prepare the first PyPI release and document installation with
+  `pip install event-forecast` and the optional `catboost` extra.
+- Add a manually dispatched, tag-checked Trusted Publishing workflow with
+  distribution tests, a separate OIDC upload job and PyPI attestations.
+- Make the GitHub repository public. Preserve the existing v0.1.0 tag and assets.
+- Forecasting code and numerical results are unchanged from 0.1.0;
+  the only runtime edit is the package version string.
+
 ## 0.1.0 (2026-12-01)
 
 Initial standalone extraction from `nyc311-forecasting` v1.1.1,

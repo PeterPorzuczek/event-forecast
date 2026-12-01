@@ -1,4 +1,4 @@
-# Extraction report, 0.1.0
+# Extraction report, 0.1.1
 
 ## Public API
 
@@ -30,7 +30,7 @@ All symbols below are imported from `event_forecast` unless qualified otherwise.
 | `HoldoutReport` | Separate scored comparisons linked to the frozen decision digest, with `.selected` access. |
 | `holdout_report` | Verify each refit's definition against Selection, then score the reserved holdout without choosing a new winner. |
 | `paired_mae_interval` | Paired circular date-block bootstrap of candidate-minus-reference MAE. |
-| `__version__` | Package version `0.1.0`. |
+| `__version__` | Package version `0.1.1`. |
 | `io.read_events` | Read a local CSV while preserving string event IDs and labels. |
 | `io.read_coverage` | Read an explicit local coverage JSON document. |
 | `io.write_json` | Exclusively create a UTF-8 JSON file, refusing overwrites. |
@@ -112,8 +112,8 @@ ops source are outside this work.
 
 ## Limits and open questions
 
-- `event-forecast` returned 404 on PyPI on 2026-12-01; it is a working name, not a reservation.
-- No PyPI or TestPyPI publication is performed. Future public package publication needs a separate decision.
+- Version 0.1.1 is prepared for the separately authorized public PyPI release;
+  the publishing procedure and account setup are in [publishing.md](publishing.md).
 - Completeness must come from the data owner. Retrospective CSVs do not recreate historical knowledge snapshots.
 - Fixed-seed CatBoost metric parity is checked at absolute tolerance 1e-10; binary model bytes are not promised identical across platforms.
 - The archived study introduced the level baseline after initial holdout inspection. Its comparisons remain exploratory.
